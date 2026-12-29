@@ -7,7 +7,7 @@
     <title>Car Race 3D Championship</title>
     <link rel="icon" type="image/png" href="TemplateData/game-logo.png">
     <link rel="apple-touch-icon" href="TemplateData/game-logo.png">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="TemplateData/style.css?v=v43-0fda84b">
   </head>
   <body>
     <div id="game-shell" class="desktop-mode">
@@ -48,7 +48,13 @@
         div.textContent = String(msg);
         banner.appendChild(div);
         if (type === "error") {
-          div.style.cssText = "background:#b91c1c;color:#fff;padding:10px 14px;border-radius:8px;margin-top:6px;";
+          banner.style.cssText = "position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;max-height:180px;overflow:auto;display:block;";
+          div.style.cssText = "background:#b91c1c;color:#fff;padding:10px 14px;border-radius:10px;margin-top:6px;font:13px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.45);";
+          const btn = document.createElement("button");
+          btn.textContent = "Reload Fresh";
+          btn.style.cssText = "margin-left:10px;background:#facc15;color:#111;border:0;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;";
+          btn.onclick = () => { location.replace(location.pathname + "?r=" + Date.now()); };
+          div.appendChild(btn);
         } else {
           div.style.cssText = "background:#facc15;color:#111;padding:10px 14px;border-radius:8px;margin-top:6px;";
           setTimeout(() => {
@@ -59,13 +65,14 @@
         syncVis();
       }
 
+      const buildVer = "v43-0fda84b";
       const buildUrl = "Build";
-      const loaderUrl = buildUrl + "/WebGL.loader.js";
+      const loaderUrl = buildUrl + "/WebGL.loader.js?v=" + buildVer;
       const config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.br",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.br",
-        codeUrl: buildUrl + "/WebGL.wasm.br",
+        dataUrl: buildUrl + "/WebGL.data.br?v=" + buildVer,
+        frameworkUrl: buildUrl + "/WebGL.framework.js.br?v=" + buildVer,
+        codeUrl: buildUrl + "/WebGL.wasm.br?v=" + buildVer,
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "game-stage",
         companyName: "CM Studio",
