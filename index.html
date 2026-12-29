@@ -8,6 +8,9 @@
     <link rel="icon" type="image/png" href="TemplateData/game-logo.png">
     <link rel="apple-touch-icon" href="TemplateData/game-logo.png">
     <link rel="stylesheet" href="TemplateData/style.css?v=v43-0fda84b">
+    <link rel="preload" as="script" href="Build/WebGL.loader.js?v=v43-0fda84b">
+    <link rel="preload" as="fetch" crossorigin href="Build/WebGL.wasm.br?v=v43-0fda84b">
+    <link rel="preload" as="fetch" crossorigin href="Build/WebGL.data.br?v=v43-0fda84b">
   </head>
   <body>
     <div id="game-shell" class="desktop-mode">
@@ -22,7 +25,7 @@
               <div id="progress-fill"></div>
             </div>
             <div id="progress-meta">
-              <span id="progress-status">Loading track assets...</span>
+              <span id="progress-status">Loading game (first load ~32 MB)...</span>
               <span id="progress-pct">0%</span>
             </div>
             <div id="controls-hint">WASD / Arrows • Space Nitro • Mouse / Touch</div>
@@ -104,7 +107,8 @@
           fill.style.width = pct + "%";
           pctEl.textContent = pct + "%";
           if (pct >= 90) statusEl.textContent = "Starting race engine...";
-          else if (pct >= 50) statusEl.textContent = "Preparing cars & tracks...";
+          else if (pct >= 55) statusEl.textContent = "Preparing cars & tracks...";
+          else if (pct >= 15) statusEl.textContent = "Caching assets (instant next time)...";
           if (progress >= 1) {
             loader.classList.add("fade-out");
             setTimeout(() => { loader.style.display = "none"; }, 350);
